@@ -1,0 +1,6 @@
+NAME                           CPU %     MEM USAGE / LIMIT
+rinha_csharp-haproxy-1         0.04%     10.54MiB / 25MiB
+rinha_csharp-api2-1            0.05%     19.35MiB / 160MiB
+rinha_csharp-api1-1            0.13%     23.1MiB / 160MiB
+relaxed_gagarin                2.99%     2.459GiB / 7.758GiB
+buildx_buildkit_bold_yonath0   0.02%     238.5MiB / 7.758GiB

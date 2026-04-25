@@ -1,0 +1,39 @@
+services:
+  haproxy:
+    build:
+      context: ./haproxy
+      dockerfile: Dockerfile
+    restart: on-failure
+    ports:
+      - "9999:9999"
+    depends_on:
+      - api1
+      - api2
+    deploy:
+      resources:
+        limits:
+          cpus: "0.10"
+          memory: "25MB"
+    networks:
+      - rinha
+
+  api1: &api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: docker.io/devcarlosoliveira/rinha-api:submission-no-commit-20260425181225
+    restart: on-failure
+    deploy:
+      resources:
+        limits:
+          cpus: "0.45"
+          memory: "160MB"
+    networks:
+      - rinha
+
+  api2:
+    <<: *api
+
+networks:
+  rinha:
+    driver: bridge
